@@ -6,6 +6,5 @@
 o.rebind("SUPER + RETURN", "Herdr", { omarchy = "terminal-herdr" })
 o.rebind("SUPER + CTRL + RETURN", "Terminal", o.launch_terminal())
 
--- Agent runs in its own tmux session in the dotfiles repo, so the window can be split.
-o.rebind("SUPER + SHIFT + CTRL + A", "Agent",
-  "omarchy-launch-tui --app-id=org.omarchy.agent tmux new-session -c ~/dev/dotfiles omarchy-agent --inline --pick")
+-- Agent starts in the dotfiles repo, straight in the terminal: tmux copy-mode blanks omp's sixel images.
+o.rebind("SUPER + SHIFT + CTRL + A", "Agent", "cd ~/dev/dotfiles && omarchy-agent --pick")

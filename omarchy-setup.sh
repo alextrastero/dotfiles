@@ -18,6 +18,8 @@ ln -sfn "$DOTFILES/bash/.bashrc"   "$HOME/.bashrc"
 ln -sfn "$DOTFILES/zsh/.aliases"   "$HOME/.aliases"
 ln -sfn "$DOTFILES/ignore/.ignore" "$HOME/.ignore"
 ln -sfn "$DOTFILES/tig/tigrc"      "$HOME/.tigrc"
+# Omarchy ships its own starship.toml; replace it with ours
+ln -sfn "$DOTFILES/starship/starship.toml" "$HOME/.config/starship.toml"
 
 # ── ssh ──────────────────────────────────────────────────────
 # Omarchy's opt-in agent (gcr-ssh-agent): graphical passphrase prompt that the keyring can remember

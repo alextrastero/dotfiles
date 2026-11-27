@@ -1,3 +1,5 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
 add_newline = false
 command_timeout = 200
 format = "[$directory$git_branch$git_status]($style)$character"
@@ -9,11 +11,13 @@ success_symbol = "[❯](bold cyan)"
 [directory]
 truncation_length = 2
 truncation_symbol = "…/"
+read_only = " 󰌾"
 repo_root_style = "bold cyan"
 repo_root_format = "[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style) "
 
 [git_branch]
-format = "[$branch]($style) "
+symbol = " "
+format = "[$symbol$branch]($style) "
 style = "italic cyan"
 
 [git_status]

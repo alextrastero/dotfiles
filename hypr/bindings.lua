@@ -8,3 +8,6 @@ o.rebind("SUPER + CTRL + RETURN", "Terminal", o.launch_terminal())
 
 -- Agent starts in the dotfiles repo, straight in the terminal: tmux copy-mode blanks omp's sixel images.
 o.rebind("SUPER + SHIFT + CTRL + A", "Agent", "cd ~/dev/dotfiles && omarchy-agent --pick")
+
+-- Claude web app takes ChatGPT's key.
+o.rebind("SUPER + SHIFT + A", "Claude", { webapp = "https://claude.ai" })

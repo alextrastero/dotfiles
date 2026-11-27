@@ -17,6 +17,7 @@ alias pick="git cherry-pick"
 alias glg="tig log -n20 --no-merges"
 alias gs="git show"
 alias gundo='git reset --soft HEAD~ && git reset HEAD .' # Uncommit last commit and unstage - to see all new stuff in vim-git
+alias gl="git pull"
 alias gll="git fetch --all --tags --prune && git pull"
 alias gamend="git commit --amend --no-edit --no-verify"
 alias gc="git commit -v -S"

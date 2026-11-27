@@ -46,6 +46,10 @@ export PATH="$GEM_HOME/bin:$HOME/.local/bin:$GOROOT/bin:$GOPATH/bin:$PATH:$HOME/
 export VISUAL="nvim"
 export EDITOR="$VISUAL"
 
+# omp: on resize, repaint once after the size settles instead of flipping to the
+# alternate screen and back (visible jump under herdr).
+export PI_TUI_RESIZE_IN_PLACE=1
+
 if command -v batcat &>/dev/null; then
   export PAGER='batcat --paging=always'
 fi

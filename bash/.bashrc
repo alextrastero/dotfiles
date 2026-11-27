@@ -15,6 +15,10 @@ source "$HOME/.aliases"
 export VISUAL="nvim"
 export EDITOR="$VISUAL"
 
+# omp: on resize, repaint once after the size settles instead of flipping to the
+# alternate screen and back (visible jump under herdr).
+export PI_TUI_RESIZE_IN_PLACE=1
+
 # Clear kitty keyboard protocol flags a TUI left pushed (omp leaks them when the
 # pane resizes during shutdown), otherwise Ctrl+C arrives as `9;5u` and Esc as `u`.
 # Terminals without the protocol ignore the sequence.

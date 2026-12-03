@@ -1,5 +1,4 @@
-modelRoles:
-  default: anthropic/claude-opus-5-5
+modelRoles: { default: anthropic/claude-opus-5-5 }
 symbolPreset: nerd
 composer:
   shape: claude
@@ -15,4 +14,4 @@ enabledProviders:
   - claude
 hideThinkingBlock: true
 display:
-  hideToolActivity: true
+  toolActivity: hidden

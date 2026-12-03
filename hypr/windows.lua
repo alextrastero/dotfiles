@@ -18,6 +18,14 @@ for _, workspace in ipairs({ "w[tv1]s[false]", "f[1]s[false]" }) do
   o.window({ float = false, workspace = workspace }, { border_size = 0 })
 end
 
+-- Dim the workspace behind special workspaces (Quake console, scratchpad).
+-- 0.0 = no dim, 1.0 = fully black. Omarchy default: 0.6
+hl.config({
+  decoration = {
+    dim_special = 0.3,
+  },
+})
+
 -- The Quake console (Super + `) opens a plain terminal instead of the default agent.
 -- Omarchy seeds it from a workspace.created hook in default/hypr/qconsole.lua that
 -- can't be unregistered, so its spawn is swapped here.

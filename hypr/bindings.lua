@@ -11,3 +11,25 @@ o.rebind("SUPER + SHIFT + CTRL + A", "Agent", "cd ~/dev/dotfiles && omarchy-agen
 
 -- Claude web app takes ChatGPT's key.
 o.rebind("SUPER + SHIFT + A", "Claude", { webapp = "https://claude.ai" })
+
+-- Pop-out (Super + O) sized as a share of the focused monitor's usable area instead of
+-- Omarchy's fixed 1300x900, so it fits both the laptop panel and the external display.
+-- Monitor width/height are physical pixels; window sizes and reserved space are logical.
+local pop_width, pop_height = 0.6, 0.7
+
+local function pop()
+  local monitor = hl.get_active_monitor()
+  local width, height = monitor.width / monitor.scale, monitor.height / monitor.scale
+  if monitor.transform % 2 == 1 then
+    width, height = height, width
+  end
+
+  local reserved = monitor.reserved
+  width = math.floor((width - reserved.left - reserved.right) * pop_width)
+  height = math.floor((height - reserved.top - reserved.bottom) * pop_height)
+
+  hl.exec_cmd(string.format("omarchy-hyprland-window-pop %d %d", width, height))
+end
+
+o.bind_commands[pop] = "omarchy-hyprland-window-pop"
+o.rebind("SUPER + O", "Pop window out (float & pin)", pop)

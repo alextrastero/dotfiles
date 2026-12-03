@@ -19,6 +19,9 @@ export EDITOR="$VISUAL"
 # alternate screen and back (visible jump under herdr).
 export PI_TUI_RESIZE_IN_PLACE=1
 
+# omp turns inline images off when it detects herdr; herdr forwards Kitty graphics to the outer terminal (kitty).
+[ -n "$HERDR_ENV" ] && export PI_FORCE_IMAGE_PROTOCOL=kitty
+
 # Clear kitty keyboard protocol flags a TUI left pushed (omp leaks them when the
 # pane resizes during shutdown), otherwise Ctrl+C arrives as `9;5u` and Esc as `u`.
 # Terminals without the protocol ignore the sequence.

@@ -6,6 +6,8 @@ DOTFILES="$HOME/dev/dotfiles"
 # ── packages ─────────────────────────────────────────────────
 # omarchy-pkg-add skips anything already installed
 omarchy-pkg-add tig tree
+# kitty as the default terminal (Super + Return): herdr forwards inline images only as Kitty graphics, which foot lacks
+omarchy-install-terminal kitty
 
 # ── theme ────────────────────────────────────────────────────
 # everforest matches nvim/lua/plugins/colorscheme.lua; theme set restyles every app, so skip it when already applied

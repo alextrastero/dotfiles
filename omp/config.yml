@@ -2,6 +2,14 @@ modelRoles: { default: anthropic/claude-opus-5-5 }
 symbolPreset: nerd
 composer:
   shape: claude
+statusLine:
+  preset: custom
+  leftSegments: [pi, vim, model, mode, collab, stream, path, git, pr, context_pct, token_total]
+  rightSegments: [session_name]
+  segmentOptions:
+    model: { showThinkingLevel: true }
+    path: { abbreviate: true, maxLength: 40, stripWorkPrefix: true }
+    git: { showBranch: true, showStaged: true, showUnstaged: true, showUntracked: true }
 theme:
   dark: titanium
   light: light
@@ -15,3 +23,4 @@ enabledProviders:
 hideThinkingBlock: true
 display:
   toolActivity: hidden
+  showTokenUsage: true

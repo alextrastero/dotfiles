@@ -10,6 +10,11 @@ source "$OMARCHY_PATH/default/bash/rc"
 
 source "$HOME/.aliases"
 
+# Ctrl-W stops at dashes, slashes, dots and other non-alphanumerics.
+# The tty's werase char would otherwise keep Ctrl-W on whitespace-only unix-word-rubout.
+stty werase undef
+bind '"\C-w": backward-kill-word'
+
 # Same as zsh. Omarchy's EDITOR (omarchy-launch-editor) passes args after `--`,
 # so nvim opens `+LINE` from tig and others as a file instead of jumping to the line.
 export VISUAL="nvim"

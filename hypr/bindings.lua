@@ -6,6 +6,21 @@
 o.rebind("SUPER + RETURN", "Herdr", { omarchy = "terminal-herdr" })
 o.rebind("SUPER + CTRL + RETURN", "Terminal", o.launch_terminal())
 
+-- Super + Grave opens Omarchy's Quake console with a terminal instead of the default agent.
+-- Omarchy seeds the console with the agent only when it is created empty, so a closed
+-- console is opened by starting the terminal straight into it.
+local QUAKE_CONSOLE = "special:qconsole"
+
+local function quake_terminal()
+  if hl.get_workspace(QUAKE_CONSOLE) then
+    hl.dispatch(hl.dsp.workspace.toggle_special("qconsole"))
+  else
+    hl.exec_cmd("omarchy-launch-terminal", { workspace = QUAKE_CONSOLE })
+  end
+end
+
+o.rebind("SUPER + code:49", "Toggle Quake console", quake_terminal)
+
 -- Agent starts in the dotfiles repo, straight in the terminal: tmux copy-mode blanks omp's sixel images.
 o.rebind("SUPER + SHIFT + CTRL + A", "Agent", "cd ~/dev/dotfiles && omarchy-agent --pick")
 

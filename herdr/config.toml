@@ -5,7 +5,6 @@ name = "terminal"
 auto_switch = false
 
 [theme.custom]
-active_row_bg = "reset"
 # panel_bg paints the tab bar/overlays and is also the active-tab text on the blue accent.
 # reset leaves that text in surface_dim, so make surface_dim black to keep it readable.
 panel_bg = "reset"
@@ -21,6 +20,8 @@ focus_pane_down = "ctrl+j"
 focus_pane_up = "ctrl+k"
 focus_pane_right = "ctrl+l"
 goto = ""
+open_worktree = "prefix+o"
+open_notification_target = "prefix+shift+o"
 
 [[keys.command]]
 key = "prefix+g"
@@ -34,10 +35,16 @@ type = "plugin_action"
 command = "chmarax.gitview.toggle"
 description = "git view sidebar"
 
+[[keys.command]]
+key = "prefix+shift+b"
+type = "shell"
+command = "\"$HERDR_BIN_PATH\" pane move \"$HERDR_ACTIVE_PANE_ID\" --new-tab --focus"
+description = "move pane to new tab"
+
 [ui]
 prompt_new_tab_name = false
-sidebar_collapsed_mode = "hidden"
-sidebar_start_collapsed = true
+sidebar_collapsed_mode = "compact"
+sidebar_start_collapsed = false
 pane_gaps = false
 pane_outer_borders = false
 show_agent_labels_on_pane_borders = true
@@ -51,12 +58,23 @@ tab_bar_right = [
 tab_bar_right_separator = " · "
 mouse_scroll_lines = 1
 
+# $topic is reported by herdr.auto-title
+[ui.sidebar.spaces]
+rows = [
+  ["state_icon", "workspace", "branch", "git_status"],
+  [{ token = "$topic", bold = true, dim = false }],
+]
+
 [ui.sidebar.agents.rows_by_agent]
 claude = [
   ["state_icon", "workspace", "tab"],
   ["terminal_title_stripped"],
 ]
 pi = [
+  ["state_icon", "workspace", "tab"],
+  ["terminal_title_stripped"],
+]
+omp = [
   ["state_icon", "workspace", "tab"],
   ["terminal_title_stripped"],
 ]

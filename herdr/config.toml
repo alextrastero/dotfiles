@@ -2,13 +2,6 @@ onboarding = false
 
 [theme]
 name = "terminal"
-auto_switch = false
-
-[theme.custom]
-# panel_bg paints the tab bar/overlays and is also the active-tab text on the blue accent.
-# reset leaves that text in surface_dim, so make surface_dim black to keep it readable.
-panel_bg = "reset"
-surface_dim = "black"
 
 [keys]
 split_horizontal = "prefix+s"

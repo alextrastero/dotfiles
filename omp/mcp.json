@@ -1,0 +1,14 @@
+{
+	"$schema": "https://raw.githubusercontent.com/can1357/oh-my-pi/main/packages/coding-agent/src/config/mcp-schema.json",
+	"mcpServers": {
+		"asana": {
+			"type": "http",
+			"url": "https://mcp.asana.com/v2/mcp",
+			"oauth": {
+				"clientId": "${ASANA_CLIENT_ID}",
+				"clientSecret": "${ASANA_CLIENT_SECRET}",
+				"redirectUri": "http://localhost:3334/oauth/callback"
+			}
+		}
+	}
+}

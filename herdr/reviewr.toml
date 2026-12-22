@@ -1,0 +1,3 @@
+# persiyanov.reviewr plugin config, linked by omarchy-setup.sh. Options: https://github.com/persiyanov/herdr-reviewr#configuration
+# Open only with prefix+g (herdr/config.toml), never on its own in new worktree workspaces.
+auto_open = false

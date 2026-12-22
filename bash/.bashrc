@@ -15,6 +15,9 @@ source "$HOME/.aliases"
 stty werase undef
 bind '"\C-w": backward-kill-word'
 
+# List completion candidates one per line instead of in columns.
+bind 'set completion-display-width 0'
+
 # Same as zsh. Omarchy's EDITOR (omarchy-launch-editor) passes args after `--`,
 # so nvim opens `+LINE` from tig and others as a file instead of jumping to the line.
 export VISUAL="nvim"

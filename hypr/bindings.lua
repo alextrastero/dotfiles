@@ -6,6 +6,10 @@
 o.rebind("SUPER + RETURN", "Herdr", { omarchy = "terminal-herdr" })
 o.rebind("SUPER + CTRL + RETURN", "Terminal", o.launch_terminal())
 
+-- Tmux terminal attaches to the shared Work session. Omarchy's own binding sits in its
+-- preinstalled-apps block, which is off once preinstalls are removed.
+o.bind("SUPER + ALT + RETURN", "Tmux", { omarchy = "terminal-tmux" })
+
 -- Super + Grave opens Omarchy's Quake console with a terminal instead of the default agent.
 -- Omarchy seeds the console with the agent only when it is created empty, so a closed
 -- console is opened by starting the terminal straight into it.

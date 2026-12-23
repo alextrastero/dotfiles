@@ -44,9 +44,9 @@ ZSH_PLUGINS="$HOME/.oh-my-zsh/custom/plugins"
 # terminal workspace manager, started by zsh/.zshrc — https://herdr.dev
 [ -x "$HOME/.local/bin/herdr" ] ||
   curl -fsSL https://herdr.dev/install.sh | sh
-# gitview plugin: changed files + diff, bound in herdr/config.toml
-grep -qs '"chmarax.gitview"' "$HOME/.config/herdr/plugins.json" ||
-  "$HOME/.local/bin/herdr" plugin install ChmaraX/herdr-gitview --yes
+# reviewr: diff review with line comments sent to the agent, bound in herdr/config.toml
+grep -qs '"persiyanov.reviewr"' "$HOME/.config/herdr/plugins.json" ||
+  "$HOME/.local/bin/herdr" plugin install persiyanov/herdr-reviewr --yes
 # auto-title: names tabs/panes from agent session (omp, claude), process, git branch.
 # Starts with the herdr server; after installing into a running one: herdr plugin action invoke herdr.auto-title.restart
 grep -qs '"herdr.auto-title"' "$HOME/.config/herdr/plugins.json" ||
@@ -108,14 +108,13 @@ mkdir -p "$HOME/.omp/agent"
 link skills              "$HOME/.omp/agent/skills"
 mkdir -p "$HOME/.omp/agent/extensions"
 link omp/extensions/herdr-omp-agent-state.ts "$HOME/.omp/agent/extensions/herdr-omp-agent-state.ts"
+link omp/extensions/note.ts "$HOME/.omp/agent/extensions/note.ts"
 link omp/config.yml     "$HOME/.omp/agent/config.yml"
 mkdir -p "$HOME/.claude/hooks"
 link claude/hooks/tmux-status.sh "$HOME/.claude/hooks/tmux-status.sh"
 link claude/hooks/herdr-agent-state.sh "$HOME/.claude/hooks/herdr-agent-state.sh"
-# i-have-adhd plugin: flag file makes it load in every session.
-# Off for one session: say "stop adhd mode". Off until next setup run: rm the flag.
-# Off for good: delete this line, or disable the plugin in claude/settings.json.
-touch "$HOME/.claude/.i-have-adhd-always"
+# i-have-adhd plugin (enabled in claude/settings.json) is off by default.
+# To turn it on in every session: touch "$HOME/.claude/.i-have-adhd-always".
 
 # ── settings ─────────────────────────────────────────────────
 # key repeat (gnome)

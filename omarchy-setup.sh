@@ -12,9 +12,17 @@ omarchy-install-terminal kitty
 ln -sfn "$DOTFILES/kitty/kitty.conf" "$HOME/.config/kitty/kitty.conf"
 
 # ── theme ────────────────────────────────────────────────────
-# everforest matches nvim/lua/plugins/colorscheme.lua; theme set restyles every app, so skip it when already applied
-[ "$(cat "$HOME/.local/state/omarchy/current/theme.name" 2>/dev/null)" = everforest ] ||
+# Still backgrounds only: drop the live loops OWE plays in place of each still, and turn off the intro clips
+# (omarchy requires omarchy-themes-intros, so those stay installed)
+omarchy-pkg-drop omarchy-themes-loops
+omarchy theme bg intro status && omarchy theme bg intro disable
+# everforest matches nvim/lua/plugins/colorscheme.lua; theme set restyles every app, so skip it when already applied.
+# The applied theme is a staged copy that keeps its loops until restaged, which theme refresh does without an intro.
+if [ "$(cat "$HOME/.local/state/omarchy/current/theme.name" 2>/dev/null)" != everforest ]; then
   omarchy theme set everforest
+elif [ -d "$HOME/.local/state/omarchy/current/theme/backgrounds/loops" ]; then
+  omarchy-theme-refresh
+fi
 
 # ── shell ────────────────────────────────────────────────────
 # bash/.bashrc keeps Omarchy's stub and loads the aliases shared with zsh
@@ -71,16 +79,48 @@ link nvim "$HOME/.config/nvim"
 mkdir -p "$HOME/.omp/agent/extensions"
 link skills          "$HOME/.omp/agent/skills"
 link omp/config.yml  "$HOME/.omp/agent/config.yml"
+link omp/mcp.json    "$HOME/.omp/agent/mcp.json"
 link omp/extensions/herdr-omp-agent-state.ts "$HOME/.omp/agent/extensions/herdr-omp-agent-state.ts"
+link omp/extensions/note.ts "$HOME/.omp/agent/extensions/note.ts"
+# omp never reads ~/.claude, so its user-level context is ~/.omp/agent/AGENTS.md
+link claude/CLAUDE.md "$HOME/.omp/agent/AGENTS.md"
+# i-have-adhd plugin, installed but off by default. Turn it on for one session with /i-have-adhd.
+# To turn it on in every session: touch "$HOME/.omp/agent/.i-have-adhd-always".
+omp plugin list 2>/dev/null | grep -q 'i-have-adhd@i-have-adhd' || {
+  omp plugin marketplace add ayghri/i-have-adhd
+  omp plugin install --scope user i-have-adhd@i-have-adhd
+}
+# Browser relay: agents drive the logged-in Chromium (bug repros); browser.relay in omp/config.yml makes it the default.
+# Chromium disables unpacked extensions until Developer mode is on in chrome://extensions (one-time, per profile).
+[ -f "$HOME/.config/chromium/NativeMessagingHosts/sh.omp.browser.json" ] ||
+  omp browser-relay install
+
+# ── claude code ──────────────────────────────────────────────
+mkdir -p "$HOME/.claude"
+link claude/CLAUDE.md "$HOME/.claude/CLAUDE.md"
 
 # ── herdr ────────────────────────────────────────────────────
 # installed and started by Omarchy; replace its config with ours
 mkdir -p "$HOME/.config/herdr"
 ln -sfn "$DOTFILES/herdr/config.toml" "$HOME/.config/herdr/config.toml"
-# gitview plugin: changed files + diff, bound in herdr/config.toml
-grep -qs '"chmarax.gitview"' "$HOME/.config/herdr/plugins.json" ||
-  herdr plugin install ChmaraX/herdr-gitview --yes
+# reviewr: diff review with line comments sent to the agent, bound in herdr/config.toml
+grep -qs '"persiyanov.reviewr"' "$HOME/.config/herdr/plugins.json" ||
+  herdr plugin install persiyanov/herdr-reviewr --yes
+mkdir -p "$HOME/.config/herdr/plugins/config/persiyanov.reviewr"
+ln -sfn "$DOTFILES/herdr/reviewr.toml" "$HOME/.config/herdr/plugins/config/persiyanov.reviewr/config.toml"
+# herdr-bar: fuzzy switcher over agents, tabs and panes, bound in herdr/config.toml.
+# Leaves tab titles to auto-title (it skips naming when another renaming plugin is enabled).
+grep -qs '"herdr-bar"' "$HOME/.config/herdr/plugins.json" ||
+  herdr plugin install jeffarese/herdr-bar --yes
 # auto-title: names tabs/panes from agent session (omp, claude), process, git branch.
 # Starts with the herdr server; after installing into a running one: herdr plugin action invoke herdr.auto-title.restart
 grep -qs '"herdr.auto-title"' "$HOME/.config/herdr/plugins.json" ||
   herdr plugin install kryptamine/herdr-auto-title --ref stable --yes
+# tasks: a worktree workspace per task with omp in it, bound in herdr/config.toml; the local skills
+# ~/.agents/skills/{new,qa,done}-task and ~/.agents/skills/empty-workspace call its task.sh.
+# herdr/plugins is untracked, so machines without it skip both plugins.
+[ ! -d "$DOTFILES/herdr/plugins/tasks" ] || grep -qs '"odella.tasks"' "$HOME/.config/herdr/plugins.json" ||
+  herdr plugin link "$DOTFILES/herdr/plugins/tasks"
+# agents: popup board of every agent as a card in Needs you / Working / Done columns, bound in herdr/config.toml
+[ ! -d "$DOTFILES/herdr/plugins/agents" ] || grep -qs '"odella.agents"' "$HOME/.config/herdr/plugins.json" ||
+  herdr plugin link "$DOTFILES/herdr/plugins/agents"

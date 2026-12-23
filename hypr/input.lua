@@ -8,6 +8,10 @@ hl.config({
     kb_options = "ctrl:nocaps,compose:ralt",
     repeat_rate = 67,
     repeat_delay = 280,
+    touchpad = {
+      -- Press the bottom-right area for right-click instead of a two-finger click.
+      clickfinger_behavior = false,
+    },
   }
 })
 -- hl.config({

@@ -75,9 +75,19 @@ link() {
 }
 link nvim "$HOME/.config/nvim"
 
+# ── agent skills ─────────────────────────────────────────────
+# Omarchy and Superwhisper link their skills into ~/.claude/skills, and Omarchy's linker fails when
+# that dir is a symlink, so it stays a real dir holding one link per skill in skills/.
+[ -L "$HOME/.claude/skills" ] && rm "$HOME/.claude/skills"
+mkdir -p "$HOME/.claude/skills" "$HOME/.omp/agent"
+for skill in "$DOTFILES/skills"/*/; do
+  skill=${skill%/}
+  ln -sfn "$skill" "$HOME/.claude/skills/${skill##*/}"
+done
+link skills "$HOME/.omp/agent/skills"
+
 # ── omp ──────────────────────────────────────────────────────
 mkdir -p "$HOME/.omp/agent/extensions"
-link skills          "$HOME/.omp/agent/skills"
 link omp/config.yml  "$HOME/.omp/agent/config.yml"
 link omp/mcp.json    "$HOME/.omp/agent/mcp.json"
 link omp/extensions/herdr-omp-agent-state.ts "$HOME/.omp/agent/extensions/herdr-omp-agent-state.ts"

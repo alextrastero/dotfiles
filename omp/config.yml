@@ -1,4 +1,4 @@
-modelRoles: { default: anthropic/claude-opus-5-5, smol: anthropic/claude-sonnet-5-6 }
+modelRoles: { smol: anthropic/claude-sonnet-5-6, default: anthropic/claude-opus-5-6 }
 symbolPreset: nerd
 composer:
   shape: claude
@@ -29,5 +29,6 @@ display:
       - turn.tokens
       - turn.cost
     enabled: false
+  smoothStreaming: false
 browser:
   relay: true

@@ -1,8 +1,8 @@
 onboarding = false
 
 [theme]
-name = "terminal"
-
+name = "catppuccin"
+auto_switch = false
 [keys]
 split_horizontal = "prefix+s"
 settings = "prefix+shift+s"

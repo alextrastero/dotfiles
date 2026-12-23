@@ -49,6 +49,12 @@ type = "shell"
 command = "\"$HERDR_BIN_PATH\" pane move \"$HERDR_ACTIVE_PANE_ID\" --new-tab --focus"
 description = "move pane to new tab"
 
+[[keys.command]]
+key = "prefix+n"
+type = "plugin_action"
+command = "odella.tasks.menu"
+description = "tasks: new, empty, QA, finish"
+
 [ui]
 prompt_new_tab_name = false
 sidebar_collapsed_mode = "compact"
